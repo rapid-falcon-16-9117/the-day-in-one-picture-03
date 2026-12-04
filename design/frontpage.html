@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday, 3 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #f6f1e3;
+    color: #1b1813;
+    font-family: Georgia, "Times New Roman", "DejaVu Serif", serif;
+    padding: 10px 30px 8px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sans { font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; }
+
+  /* ---------- masthead ---------- */
+  .eyebrow {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: #5a5344; padding-bottom: 5px;
+    border-bottom: 1px solid #1b1813;
+  }
+  h1.masthead {
+    text-align: center;
+    font-size: 40px; font-weight: 900; letter-spacing: 1px;
+    line-height: 1.0; padding: 3px 0 1px 0;
+    text-transform: uppercase;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 19px; font-weight: 700;
+    padding: 1px 0 4px 0;
+    border-bottom: 4px double #1b1813;
+  }
+  .dateline .accent { color: #a31d21; }
+  .dateline .count { font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; font-size: 15px; font-weight: 700; color: #5a5344; letter-spacing: 1px; }
+
+  /* ---------- lead story ---------- */
+  .lead {
+    display: flex; gap: 22px;
+    padding: 7px 0 6px 0;
+    border-bottom: 2px solid #1b1813;
+  }
+  .lead-text { flex: 1 1 auto; }
+  .kicker {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    color: #a31d21; text-transform: uppercase; margin-bottom: 3px;
+  }
+  .lead h2 {
+    font-size: 26px; font-weight: 900; line-height: 1.03;
+    text-transform: uppercase;
+  }
+  .lead .deck {
+    font-size: 14px; font-style: italic; line-height: 1.25;
+    margin-top: 4px; color: #2c2820;
+  }
+  .lead .body {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 11px; line-height: 1.3; margin-top: 3px; color: #3d382e;
+  }
+  .src {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 10px; color: #6b6353; margin-top: 3px;
+  }
+  .src b { color: #1d4e6b; }
+  .chip {
+    display: inline-block;
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 1px 5px; margin-left: 6px; vertical-align: 1px;
+    border: 1px solid #1d4e6b; color: #1d4e6b; border-radius: 2px;
+  }
+  .chip.claim { border-color: #a31d21; color: #a31d21; }
+  .lead-art { flex: 0 0 168px; display: flex; align-items: center; justify-content: center; }
+
+  /* ---------- timeline ---------- */
+  .timeline {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 9px; line-height: 1.3; color: #3d382e;
+    padding: 3px 0 4px 0;
+    border-bottom: 1px solid #b9b09a;
+  }
+  .timeline .tlabel {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #a31d21;
+    text-transform: uppercase; margin-right: 6px;
+  }
+  .timeline b { color: #1b1813; }
+  .timeline .sep { color: #b9b09a; padding: 0 3px; }
+
+  /* ---------- numbered grid 2-9 ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    border-bottom: 2px solid #1b1813;
+  }
+  .cell {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 2px 12px 2px 2px;
+  }
+  .cell:nth-child(odd)  { border-right: 1px solid #b9b09a; padding-right: 14px; }
+  .cell:nth-child(even) { padding-left: 14px; }
+  .cell:nth-child(-n+6) { border-bottom: 1px solid #b9b09a; }
+  .num {
+    flex: 0 0 24px; height: 24px; margin-top: 1px;
+    background: #1b1813; color: #f6f1e3;
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 14px; font-weight: 900; text-align: center; line-height: 24px;
+    border-radius: 50%;
+  }
+  .cell h3 {
+    font-size: 11.5px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; letter-spacing: 0.2px;
+  }
+  .cell h3 .tag {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+    color: #1d4e6b; text-transform: uppercase;
+  }
+  .cell p {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 9.5px; line-height: 1.2; color: #3d382e; margin-top: 2px;
+  }
+  .cell .src { font-size: 9px; margin-top: 1px; }
+
+  /* ---------- world map ---------- */
+  .map { padding: 3px 0 2px 0; border-bottom: 1px solid #b9b09a; }
+  .map .mlabel {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: #1d4e6b; text-transform: uppercase; margin-bottom: 1px;
+  }
+  .map .mlabel span { color: #6b6353; font-weight: 400; letter-spacing: 0.5px; text-transform: none; }
+  .map svg { display: block; }
+
+  /* ---------- also on ---------- */
+  .also { padding-top: 4px; flex: 1 1 auto; }
+  .also h4 {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+  .also h4 span { color: #a31d21; }
+  .cols {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 16px;
+  }
+  .cols ul { list-style: none; }
+  .cols li {
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 8.8px; line-height: 1.18; color: #2c2820;
+    padding: 1px 0;
+  }
+  .cols li b { color: #a31d21; }
+  .cols li i { color: #6b6353; font-style: normal; font-size: 9px; }
+
+  /* ---------- date check footer ---------- */
+  .datecheck {
+    background: #1b1813; color: #f6f1e3;
+    font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+    font-size: 9px; line-height: 1.3;
+    margin-top: 4px; padding: 4px 12px;
+  }
+  .datecheck b { color: #e8b64c; letter-spacing: 1.5px; }
+  .datecheck .sep { color: #8a8271; padding: 0 2px; }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">
+    <span>World Edition</span>
+    <span>All the day's news &middot; One page</span>
+    <span>No. 03</span>
+  </div>
+
+  <h1 class="masthead">The World in One Day</h1>
+
+  <div class="dateline">Thursday, <span class="accent">3 December 2026</span> &nbsp;<span class="count">47 SOURCED STORIES &middot; 9 REGIONS</span></div>
+
+  <!-- ================= LEAD: 1 ================= -->
+  <section class="lead">
+    <div class="lead-text">
+      <div class="kicker">Europe &middot; Kyiv Under Fire</div>
+      <h2>Kyiv Mall Hit &mdash; 4 Killed on Third Day of Strikes</h2>
+      <p class="deck">A Russian missile strikes the roof of the Oasis mall in Kyiv&rsquo;s Obolon district: 4 dead, at least 7 hurt, as the capital endures a third straight day of attacks.</p>
+      <p class="body">Thirty-three civilians have been killed in three days; Wednesday&rsquo;s strikes killed 21&ndash;24 and damaged the German embassy and the National Opera, and Berlin has summoned Russia&rsquo;s ambassador. Opera double-bassist Oleksandr Melnyk, 46 years on staff, was burned alive in his car.</p>
+      <p class="src"><b>REPORTED</b> &middot; Mayor Klitschko + military administration &middot; Source: Reuters / AP / BBC</p>
+    </div>
+    <div class="lead-art">
+      <!-- struck mall: building with blast -->
+      <svg width="150" height="118" viewBox="0 0 150 118" fill="none" stroke="#1b1813" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="52" width="114" height="54" rx="2"/>
+        <rect x="18" y="52" width="114" height="12" fill="#a31d21" stroke="#a31d21"/>
+        <line x1="18" y1="76" x2="132" y2="76"/>
+        <line x1="46" y1="52" x2="46" y2="106"/>
+        <line x1="75" y1="52" x2="75" y2="106"/>
+        <line x1="104" y1="52" x2="104" y2="106"/>
+        <path d="M75 52 L60 34 L68 40 L75 26 L82 40 L90 34 L75 52" fill="#a31d21" stroke="#a31d21"/>
+        <path d="M52 26 C46 18 58 14 52 6 M98 26 C104 18 92 14 98 6" stroke="#1d4e6b" stroke-width="3"/>
+        <circle cx="75" cy="52" r="4" fill="#a31d21" stroke="#a31d21"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <div class="timeline">
+    <span class="tlabel">Timeline &middot; UTC</span>
+    <b>~06:00</b> Kyiv hit again at dawn; mall strike (Reuters 08:07)<span class="sep">&middot;</span>
+    <b>12:01</b> Turkey 5.5 quake, &Ccedil;orum (AFAD)<span class="sep">&middot;</span>
+    <b>~13:53</b> Int&rsquo;l Paper confirms EMEA split<span class="sep">&middot;</span>
+    <b>Afternoon</b> WMO: strongest El Ni&ntilde;o on record<span class="sep">&middot;</span>
+    <b>~18:00</b> Huang Senate hearing<span class="sep">&middot;</span>
+    <b>Evening</b> Epstein bill passes; Kings fire Christie
+  </div>
+
+  <!-- ================= GRID: 2-9 ================= -->
+  <section class="grid">
+
+    <div class="cell">
+      <div class="num">2</div>
+      <div>
+        <h3><span class="tag">North America &middot; </span>Nvidia Chips Smuggled to China &mdash; Huang Grilled in Senate</h3>
+        <p>Nvidia chief Jensen Huang faces a public Senate banking hearing on chips smuggled to China and national-security risks; senators say Nvidia&rsquo;s top lawyer contradicted him in closed testimony. Sen. Warren: lying to Congress &ldquo;is a felony.&rdquo; Shares fell 1.3% to $149.68.</p>
+        <p class="src"><b>REPORTED</b> &middot; Reuters / The Guardian / Al Jazeera</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">3</div>
+      <div>
+        <h3><span class="tag">World &middot; </span>Strongest El Ni&ntilde;o on Record &mdash; &ldquo;Off the Charts&rdquo;</h3>
+        <p>The WMO declares this the strongest El Ni&ntilde;o since modern records began in 1950: Dec&ndash;Feb Pacific seas 3.6&ndash;3.7&deg;C above normal (2015&ndash;16 peak: 2.6&deg;C), peaking Dec&ndash;Jan, near-100% chance it lasts to March 2027. November was the hottest month on record.</p>
+        <p class="src"><b>OFFICIAL</b> WMO / UN &middot; UN News / Reuters / USA TODAY</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">4</div>
+      <div>
+        <h3><span class="tag">South Asia &middot; </span>Nepal: 3,915 Missing Declared Dead</h3>
+        <p>Nepal declares dead the 3,915 missing from August&rsquo;s glacial floods, including 623 foreigners (US 69, India 213, China 85). The toll rises to 5,366, with 1,370 still missing; rebuilding is put at $4.78bn.</p>
+        <p class="src"><b>OFFICIAL</b> National Disaster Authority &middot; Reuters / CNN / AFP</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">5</div>
+      <div>
+        <h3><span class="tag">Middle East &middot; </span>Turkey Quake 5.5 &mdash; Felt in Ankara</h3>
+        <p>A 5.5 quake strikes &Ccedil;orum&rsquo;s &Iacute;skilip at 12:01 UTC, 12.03 km deep, felt in Ankara and six provinces; a 3.8 aftershock follows six minutes later. No casualties or collapsed buildings reported.</p>
+        <p class="src"><b>OFFICIAL</b> AFAD &middot; Reuters / AFAD / GFZ</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">6</div>
+      <div>
+        <h3><span class="tag">Africa &middot; </span>Boat Tragedy off Mauritania &mdash; 100+ Feared Dead</h3>
+        <p>A wooden boat carrying about 300 migrants capsizes off Nouadhibou; 100+ are feared dead (Bargny mayor&rsquo;s office says 224). IOM: 176 rescued, including a 2-year-old who later died. Figures unreconciled.</p>
+        <p class="src"><b>REPORTED</b> figures conflict &middot; BBC / IOM / Xinhua</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">7</div>
+      <div>
+        <h3><span class="tag">Middle East &middot; </span>Tanker Hits Sea Mine in Strait of Hormuz</h3>
+        <p>Iran&rsquo;s Revolutionary Guard says a tanker struck a mine while leaving through an &ldquo;unauthorised&rdquo; southern lane and caught fire. Iranian media also claim a US drone was downed west of the strait &mdash; unconfirmed by Washington.</p>
+        <p class="src"><b>CLAIM</b> Iranian side &middot; Reuters / Iranian state media</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">8</div>
+      <div>
+        <h3><span class="tag">North America &middot; </span>Senate Votes Unanimously to Force Epstein Files Release</h3>
+        <p>The Senate votes unanimously to force the release of more files on the late sex offender Jeffrey Epstein. Whether President Trump will sign the measure remains uncertain.</p>
+        <p class="src"><b>OFFICIAL</b> &middot; Reuters</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="num">9</div>
+      <div>
+        <h3><span class="tag">North America &middot; </span>Supreme Court Divided on AR-15-Style Rifle Bans</h3>
+        <p>The Supreme Court hears whether bans on assault-style rifles, including the AR-15, are constitutional; justices voice scepticism of the bans in argument.</p>
+        <p class="src"><b>REPORTED</b> &middot; Reuters / AP</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= WORLD MAP ================= -->
+  <section class="map">
+    <div class="mlabel">World Map &middot; Where the day happened <span>&mdash; numbered dots are stories 1&ndash;9; small dots: Sacramento, Ottawa, London, Lima, Nairobi, Bras&iacute;lia, Beijing, Canberra</span></div>
+    <svg width="964" height="64" viewBox="0 0 940 118" fill="none">
+      <!-- simplified continents -->
+      <g fill="#ddd2b8" stroke="#b9b09a" stroke-width="1">
+        <path d="M30,35 L110,14 L200,17 L240,35 L225,59 L195,67 L180,86 L145,93 L115,79 L75,85 L35,67 Z"/>
+        <path d="M255,9 L285,6 L290,20 L260,24 Z"/>
+        <path d="M220,75 L270,71 L295,86 L280,110 L250,112 L228,94 Z"/>
+        <path d="M455,25 L520,16 L545,31 L525,49 L485,52 L458,39 Z"/>
+        <path d="M465,63 L540,57 L575,72 L560,106 L525,112 L490,96 L465,79 Z"/>
+        <path d="M560,20 L730,9 L860,22 L880,47 L830,65 L750,71 L670,66 L600,55 L555,39 Z"/>
+        <path d="M775,93 L845,88 L858,104 L820,112 L780,107 Z"/>
+      </g>
+      <!-- story dots 1-9 -->
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+        <circle cx="548" cy="30" r="8" fill="#a31d21"/><text x="548" y="34" fill="#f6f1e3">1</text>
+        <circle cx="198" cy="44" r="8" fill="#1b1813"/><text x="198" y="48" fill="#f6f1e3">2</text>
+        <circle cx="503" cy="36" r="8" fill="#1b1813"/><text x="503" y="40" fill="#f6f1e3">3</text>
+        <circle cx="712" cy="50" r="8" fill="#1b1813"/><text x="712" y="54" fill="#f6f1e3">4</text>
+        <circle cx="568" cy="42" r="8" fill="#1b1813"/><text x="568" y="46" fill="#f6f1e3">5</text>
+        <circle cx="437" cy="60" r="8" fill="#1b1813"/><text x="437" y="64" fill="#f6f1e3">6</text>
+        <circle cx="640" cy="52" r="8" fill="#1b1813"/><text x="640" y="56" fill="#f6f1e3">7</text>
+        <circle cx="216" cy="56" r="8" fill="#1b1813"/><text x="216" y="60" fill="#f6f1e3">8</text>
+        <circle cx="186" cy="58" r="8" fill="#1b1813"/><text x="186" y="62" fill="#f6f1e3">9</text>
+      </g>
+      <!-- extra dots -->
+      <g fill="#1d4e6b">
+        <circle cx="150" cy="50" r="4"/><circle cx="228" cy="26" r="4"/><circle cx="495" cy="26" r="4"/><circle cx="269" cy="66" r="4"/><circle cx="566" cy="59" r="4"/><circle cx="345" cy="69" r="4"/><circle cx="790" cy="38" r="4"/><circle cx="859" cy="81" r="4"/>
+      </g>
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="9" fill="#3d382e">
+        <text x="556" y="24">Kyiv</text>
+        <text x="226" y="50">Washington</text>
+        <text x="511" y="32" text-anchor="end">Geneva</text>
+        <text x="720" y="46">Kathmandu</text>
+        <text x="576" y="38">&Ccedil;orum</text>
+        <text x="445" y="72">Nouadhibou</text>
+        <text x="648" y="48">Hormuz</text>
+        <text x="142" y="44" text-anchor="end">Sacramento</text>
+        <text x="236" y="22">Ottawa</text>
+        <text x="503" y="22" text-anchor="end">London</text>
+        <text x="228" y="64">Lima</text>
+        <text x="574" y="72">Nairobi</text>
+        <text x="353" y="66">Bras&iacute;lia</text>
+        <text x="798" y="34">Beijing</text>
+        <text x="812" y="94">Canberra</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ================= ALSO ON: 10-47 ================= -->
+  <section class="also">
+    <h4><span>Also on&hellip;</span> &nbsp;38 more stories from the day</h4>
+    <div class="cols">
+      <ul>
+        <li><b>10.</b> Bitcoin falls nearly 14% as Big Tech warns encryption at risk; crypto value below $2tn <i>&mdash; Reuters / CoinMarketCap</i></li>
+        <li><b>11.</b> Amazon, Apple, Anthropic, Google, Microsoft, OpenAI urge faster encryption adoption after NSA warning <i>&mdash; Reuters</i></li>
+        <li><b>12.</b> US jobless claims fall to a 57&frac12;-year low; private employers added 76,000 jobs in November <i>&mdash; Reuters / ADP</i></li>
+        <li><b>13.</b> Senators see path to deal averting partial US shutdown; funding expires 11 Dec <i>&mdash; Reuters</i></li>
+        <li><b>14.</b> Russia summons UK and French ambassadors over alleged Burnham&ndash;Macron call both capitals call fake <i>&mdash; Reuters</i></li>
+        <li><b>15.</b> Ukrainian attack kills two in Russia&rsquo;s Belgorod region, TASS reports <i>&mdash; Reuters / TASS</i></li>
+        <li><b>16.</b> Trump secures 300th judicial appointment; pardons and commutations for 60+ people <i>&mdash; Reuters / Al Jazeera</i></li>
+        <li><b>17.</b> Musk pledges two SpaceX shares for every US child in $18bn AI charm offensive <i>&mdash; Reuters</i></li>
+        <li><b>18.</b> Israel&rsquo;s Eisenkot back on track in bid to oust Netanyahu after brief coalition snag <i>&mdash; Reuters</i></li>
+        <li><b>19.</b> France sweltered through hottest year on record in 2026 <i>&mdash; Reuters</i></li>
+        <li><b>20.</b> Polish defence chief warns NATO lacks air defences to handle Russian threats, letter shows <i>&mdash; Reuters</i></li>
+        <li><b>21.</b> Ukrainian ballerina vows to dance on after Russian drone attack <i>&mdash; Reuters</i></li>
+        <li><b>22.</b> Hezbollah supporters block roads in Beirut after government refers case to court <i>&mdash; Reuters</i></li>
+      </ul>
+      <ul>
+        <li><b>23.</b> India lawmakers approve bills to substantially expand Parliament <i>&mdash; AP</i></li>
+        <li><b>24.</b> Kings fire head coach Doug Christie after 2&ndash;19 start; Mike Woodson interim <i>&mdash; Reuters</i></li>
+        <li><b>25.</b> MLB lockout begins with no new labour deal (announced 2 Dec, in effect 3 Dec) <i>&mdash; AP</i></li>
+        <li><b>26.</b> Tiger Woods shoots 77 on Tour comeback, first event after two-year hiatus <i>&mdash; BBC</i></li>
+        <li><b>27.</b> Judd Trump beats Joe O&rsquo;Connor to set up O&rsquo;Sullivan UK Championship quarter-final <i>&mdash; BBC</i></li>
+        <li><b>28.</b> Tottenham draw 1&ndash;1 with Fulham; Bergvall rescues a point <i>&mdash; BBC</i></li>
+        <li><b>29.</b> Amazon pulls AI toys over child safety concerns <i>&mdash; Newsweek</i></li>
+        <li><b>30.</b> Tesla could owe millions after judge tentatively finds it discriminated against Black workers <i>&mdash; Reuters</i></li>
+        <li><b>31.</b> Rolls-Royce replaces faulty part on some Trent 7000 engines powering Airbus A330s <i>&mdash; Reuters</i></li>
+        <li><b>32.</b> Amazon orders 120 satellite launches from Blue Origin <i>&mdash; Reuters</i></li>
+        <li><b>33.</b> China proposes rules to regulate human&ndash;robot relationships <i>&mdash; Reuters</i></li>
+        <li><b>34.</b> New South Wales to phase out native forest logging by 2030 <i>&mdash; Reuters</i></li>
+        <li><b>35.</b> Michael Caine remembered as British screen legend dies at 93 <i>&mdash; BBC</i></li>
+      </ul>
+      <ul>
+        <li><b>36.</b> The Gilded Age reaches record 5.2m viewers with season four episode <i>&mdash; Reuters</i></li>
+        <li><b>37.</b> First press reactions arrive for Dune: Part Three <i>&mdash; AP</i></li>
+        <li><b>38.</b> Canada&rsquo;s Carney abandons 2030 climate target as major projects bill advances <i>&mdash; The Guardian</i></li>
+        <li><b>39.</b> John Bolton sentencing: Trump&rsquo;s ex-adviser faces up to five years under plea deal <i>&mdash; Al Jazeera</i></li>
+        <li><b>40.</b> Jared Kushner sues Simon &amp; Schuster and journalist over book about Middle East ties <i>&mdash; Reuters</i></li>
+        <li><b>41.</b> State Department&rsquo;s top lawyer leaves role after less than six months <i>&mdash; Reuters</i></li>
+        <li><b>42.</b> US judge questions ICE arrest practices, raises backdated warrants concern <i>&mdash; Reuters</i></li>
+        <li><b>43.</b> Trump-linked crypto venture files share consolidation plans under delisting threat <i>&mdash; Reuters</i></li>
+        <li><b>44.</b> Democrats regroup on climate after permitting bill battle; Trump due to sign affordability act <i>&mdash; Reuters</i></li>
+        <li><b>45.</b> Senate Democrats re-elect Schumer as leader, vowing economic populism <i>&mdash; Reuters</i></li>
+        <li><b>46.</b> Democrats require 2028 candidates to reject dark money to make debate stage <i>&mdash; Reuters</i></li>
+        <li><b>47.</b> Gulf energy giants head overseas to hedge Iran war risks <i>&mdash; Reuters</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= DATE CHECK ================= -->
+  <footer class="datecheck">
+    <b>DATE CHECK</b> &mdash; Not 3 Dec news: Spain snap-election vote (29 Nov)<span class="sep">&middot;</span> Taiwan local-election final count (29 Nov)<span class="sep">&middot;</span> Victoria state election (29 Nov)<span class="sep">&middot;</span> Netanyahu offers Eisenkot rotating premiership (29 Nov)<span class="sep">&middot;</span> Ukraine 162-drone night raid (29 Nov)<span class="sep">&middot;</span> Afghan school blast (28 Nov)<span class="sep">&middot;</span> Myanmar wedding air strike (29 Nov)<span class="sep">&middot;</span> Los Angeles 5.0 quake (29 Nov)<span class="sep">&middot;</span> Kyiv Wednesday strikes, 21&ndash;24 dead (2 Dec, see lead background)<span class="sep">&middot;</span> Sanders calls AI a &ldquo;national emergency&rdquo; (2 Dec Senate remarks)<span class="sep">&middot;</span> MLB lockout announced (2 Dec)<span class="sep">&middot;</span> NSA encryption warning (2 Dec).</footer>
+
+</body>
+</html>
